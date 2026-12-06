@@ -8,6 +8,12 @@
 - No build, package manager, test framework, settings screen, database tables, redirects, or logs. Keep it that way.
 - Keep the theme's normal 404 template. Only the HTTP status changes.
 
+## Branches
+
+- `main` is the development branch: plugin source plus `README.md` and `AGENTS.md`.
+- `trunk` is the WordPress.org SVN branch. It must contain only `aouwal-404-to-410.php` and `readme.txt`.
+- Never add docs, secrets, ZIPs, or test artifacts to `trunk`.
+
 ## Secrets
 
 - `secret/` contains local SVN credentials and is excluded via `.git/info/exclude`. Never read, print, commit, or push it.
