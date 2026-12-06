@@ -1,0 +1,44 @@
+# Aouwal 404 to 410
+
+WordPress plugin that returns HTTP `410 Gone` for WordPress 404 responses, including missing REST API resources, while preserving the theme's normal 404 page.
+
+**WordPress.org status:** submitted as `aouwal-404-to-410` — awaiting review.
+
+## Features
+
+- Changes front-end WordPress 404 responses to `410`.
+- Changes missing REST API resources from `404` to `410`.
+- Keeps unknown REST API routes as `404`.
+- Keeps the theme's default 404 page.
+- Leaves all other pages and status codes unchanged.
+- Sets the `410` status early so page-cache plugins cannot replace it with a cached 404 response.
+- No settings, redirects, logs, or database tables.
+
+## Installation
+
+1. Upload the `aouwal-404-to-410` folder to `/wp-content/plugins/`.
+2. Activate the plugin from **Plugins**.
+3. No configuration is needed.
+
+## Tested cache plugins
+
+- WP Super Cache
+- WP Fastest Cache
+- Cache Enabler
+- Comet Cache
+- Hyper Cache
+
+## Repository branches
+
+- `main` — plugin source plus development documentation (`README.md`, `AGENTS.md`).
+- `trunk` — only the files needed for the WordPress.org SVN repository:
+  - `aouwal-404-to-410.php`
+  - `readme.txt`
+
+## Development
+
+See [`AGENTS.md`](AGENTS.md) for local test-site commands, Plugin Check usage, cache-plugin testing notes, and WordPress.org submission constraints.
+
+## License
+
+GPL-2.0-or-later
