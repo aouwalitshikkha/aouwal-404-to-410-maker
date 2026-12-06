@@ -1,4 +1,4 @@
-=== Aouwal 404 to 410 Maker ===
+=== 404 to 410 ===
 Contributors: aouwal
 Tags: 404, 410, gone, seo, rest api
 Requires at least: 6.0
@@ -12,7 +12,7 @@ Returns HTTP 410 Gone for WordPress 404 responses, including missing REST API re
 
 == Description ==
 
-Aouwal 404 to 410 Maker changes the HTTP status code of WordPress 404 responses from `404 Not Found` to `410 Gone`.
+404 to 410 changes the HTTP status code of WordPress 404 responses from `404 Not Found` to `410 Gone`.
 
 The [HTTP specification](https://www.rfc-editor.org/rfc/rfc9110.html#name-410-gone) defines `410 Gone` for resources that have been permanently removed. Returning `410` instead of `404` can help search engines and crawlers understand that a URL is intentionally gone, which can improve crawl efficiency and SEO clarity.
 
@@ -45,7 +45,7 @@ Results depend on each cache plugin's settings and server configuration. Hyper C
 
 == Installation ==
 
-1. Upload the `aouwal-404-to-410-maker` folder to the `/wp-content/plugins/` directory.
+1. Upload the `404-to-410` folder to the `/wp-content/plugins/` directory.
 2. Activate the plugin through the **Plugins** menu in WordPress.
 3. No configuration is needed.
 
