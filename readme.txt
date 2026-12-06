@@ -2,7 +2,7 @@
 Contributors: aouwal
 Tags: 404, 410, gone, seo, rest api
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.1
 Stable tag: 0.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
@@ -95,6 +95,7 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 * Sets the `410` status earlier so page-cache plugins cannot replace it with a cached 404 response.
 * Defines `DONOTCACHEPAGE` for 404 requests.
 * Added cache-plugin compatibility notes.
+* Tested up to WordPress 7.1.
 
 = 0.2.0 =
 * Missing REST API resources now return `410` instead of `404`.

@@ -38,6 +38,7 @@ function a4t_make_404_a_410() {
 	}
 
 	if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- DONOTCACHEPAGE is the standard cache-plugin flag.
 		define( 'DONOTCACHEPAGE', true );
 	}
 
