@@ -1,68 +1,107 @@
 === Aouwal 404 to 410 Maker ===
 Contributors: aouwal
-Tags: 404, 410, gone, seo, http status
+Tags: 404, 410, gone, seo, rest api
 Requires at least: 6.0
 Tested up to: 7.0
-Requires PHP: 7.4
 Stable tag: 0.3.0
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Returns HTTP 410 Gone for WordPress 404 responses, including missing REST API resources.
+Returns HTTP 410 Gone for WordPress 404 responses, including missing REST API resources, while preserving the normal 404 page.
 
 == Description ==
 
-Aouwal 404 to 410 Maker changes the HTTP status code of WordPress 404 responses from 404 Not Found to 410 Gone.
+Aouwal 404 to 410 Maker changes the HTTP status code of WordPress 404 responses from `404 Not Found` to `410 Gone`.
 
-The normal 404 page still displays. Missing REST API resources also return 410. No redirects, logs, settings or database tables are added.
+The [HTTP specification](https://www.rfc-editor.org/rfc/rfc9110.html#name-410-gone) defines `410 Gone` for resources that have been permanently removed. Returning `410` instead of `404` can help search engines and crawlers understand that a URL is intentionally gone, which can improve crawl efficiency and SEO clarity.
 
-Features:
+Unlike plugins that require you to maintain a list of deleted URLs, this plugin works automatically. Every request that WordPress identifies as a 404 is returned as `410`, including missing REST API resources. There are no redirects, no URL lists, no settings screen, and no database tables.
 
-* Changes WordPress 404 responses to 410.
-* Changes missing REST API resources from 404 to 410.
+The theme's normal 404 template is still used, so visitors see the same "page not found" page. Only the HTTP status code changes. Other pages, posts, archives, and status codes are left untouched.
+
+**Features**
+
+* Changes front-end WordPress 404 responses to `410`.
+* Changes missing REST API resources from `404` to `410`.
+* Keeps unknown REST API routes as `404`.
 * Keeps the theme's default 404 page.
 * Leaves all other pages and status codes unchanged.
-* Unknown REST API routes remain 404.
-* Works with page-cache plugins, including plugins that would otherwise serve a cached 404 page.
-* No settings screen or database options.
+* Sets the `410` status early so page-cache plugins cannot replace it with a cached 404 response.
+* Defines `DONOTCACHEPAGE` for 404 requests.
+* No settings, redirects, logs, or database tables.
+
+**Caching compatibility**
+
+The plugin has been tested with these page-cache plugins:
+
+* WP Super Cache
+* WP Fastest Cache
+* Cache Enabler
+* Comet Cache
+* Hyper Cache
+
+Hyper Cache caches the 404 template. Version 0.3.0 sets the `410` status before Hyper Cache serves that cached page, so the response remains `410`.
 
 == Installation ==
 
-1. Upload the `aouwal-404-to-410-maker` folder to `/wp-content/plugins/`.
-2. Activate the plugin through the **Plugins** screen.
+1. Upload the `aouwal-404-to-410-maker` folder to the `/wp-content/plugins/` directory.
+2. Activate the plugin through the **Plugins** menu in WordPress.
 3. No configuration is needed.
 
 == Frequently Asked Questions ==
 
-= Does this delete content or redirect URLs? =
+= Does this plugin redirect missing URLs? =
 
-No. It only changes the HTTP status code of 404 responses.
+No. It does not redirect visitors or change URLs. It only changes the HTTP status code of WordPress 404 responses from `404` to `410`.
 
-= Will the 404 page still appear? =
+= Will visitors still see the 404 page? =
 
-Yes. WordPress still uses the theme's normal 404 template. Only the HTTP status changes from 404 to 410.
+Yes. WordPress still uses the theme's normal 404 template. Visitors see the same "page not found" content; only the HTTP status code changes.
 
-= Are other pages affected? =
+= Does it work with the REST API? =
 
-No. The change only runs when WordPress identifies the request as a 404.
+Yes. Missing REST API resources return `410` instead of `404`, and the REST response body reports `410` as well. Unknown REST API routes remain `404`, because those are routing errors rather than permanently removed resources.
 
-= Does this affect the REST API? =
+= Does it work with caching plugins? =
 
-Missing REST API resources return 410 instead of 404. Unknown REST API routes remain 404.
+Yes. The plugin has been tested with WP Super Cache, WP Fastest Cache, Cache Enabler, Comet Cache, and Hyper Cache. It sets the `410` status early so cache plugins cannot replace it with a cached 404 response. It also defines `DONOTCACHEPAGE` for 404 requests.
+
+= Does it have a settings screen? =
+
+No. There are no options, settings pages, database tables, or redirects. Activate the plugin and it works.
+
+= Will it affect other pages or status codes? =
+
+No. The change only runs when WordPress identifies the request as a 404. Normal pages, posts, archives, feeds, and other HTTP status codes are left unchanged.
 
 = Can this hurt SEO? =
 
-HTTP 410 means the URL is permanently gone. Use it when missing URLs are intentionally removed. If a URL may return later, a normal 404 or redirect may be more appropriate.
+`410 Gone` means the URL is permanently gone. Use it when missing URLs are intentionally removed. If a URL may return later, a normal `404` or a redirect may be more appropriate.
+
+= Does it work on WordPress 7.0? =
+
+Yes. The plugin has been tested on WordPress 7.0 with PHP 7.4 and newer.
+
+= How is this different from plugins that log deleted URLs? =
+
+Plugins that log deleted URLs require you to maintain a list of obsolete URLs. This plugin is automatic: every WordPress 404 becomes a `410`, including missing REST API resources. It adds no database tables or admin screens.
 
 == Changelog ==
 
 = 0.3.0 =
-* Sets the 410 status earlier so page-cache plugins cannot replace it with a cached 404 response.
-* Asks page-cache plugins not to cache 404 responses.
+* Sets the `410` status earlier so page-cache plugins cannot replace it with a cached 404 response.
+* Defines `DONOTCACHEPAGE` for 404 requests.
+* Added cache-plugin compatibility notes.
 
 = 0.2.0 =
-* Missing REST API resources now return 410 instead of 404.
-* Unknown REST API routes remain 404.
+* Missing REST API resources now return `410` instead of `404`.
+* Unknown REST API routes remain `404`.
 
 = 0.1.0 =
 * Initial release.
+
+== Upgrade Notice ==
+
+= 0.3.0 =
+Improves compatibility with page-cache plugins that would otherwise serve a cached 404 response.
