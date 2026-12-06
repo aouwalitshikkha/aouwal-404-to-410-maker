@@ -20,6 +20,8 @@ Unlike plugins that require you to maintain a list of deleted URLs, this plugin 
 
 The theme's normal 404 template is still used, so visitors see the same "page not found" page. Only the HTTP status code changes. Other pages, posts, archives, and status codes are left untouched.
 
+404 to 410 is maintained by Abdul Aouwal - top SEO consultant, and is built to make permanent removals clearer for search engines and site owners.
+
 **Features**
 
 * Changes front-end WordPress 404 responses to `410`.
