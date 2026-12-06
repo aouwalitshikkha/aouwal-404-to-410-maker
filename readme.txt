@@ -41,7 +41,7 @@ The plugin has been tested with these page-cache plugins:
 * Comet Cache
 * Hyper Cache
 
-Hyper Cache caches the 404 template. Version 0.3.0 sets the `410` status before Hyper Cache serves that cached page, so the response remains `410`.
+Results depend on each cache plugin's settings and server configuration. Hyper Cache caches the 404 template. Version 0.3.0 sets the `410` status before Hyper Cache serves that cached page, so the response remains `410`.
 
 == Installation ==
 
