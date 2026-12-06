@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       404 to 410
+ * Plugin Name:       Aouwal 404 to 410
  * Plugin URI:        https://abdulaouwal.com/
  * Description:       Returns HTTP 410 Gone for WordPress 404 responses, including missing REST API resources.
  * Version:           0.3.0
@@ -10,9 +10,9 @@
  * Author URI:        https://abdulaouwal.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       404-to-410
+ * Text Domain:       aouwal-404-to-410
  *
- * @package A4T_404_To_410
+ * @package Aouwal_404_To_410
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
