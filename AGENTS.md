@@ -3,7 +3,7 @@
 ## Project
 
 - Single-file WordPress plugin. Only these are publishable plugin files: `aouwal-404-to-410.php` and `readme.txt`.
-- Plugin name: `Aouwal 404 to 410`. WordPress.org slug and text domain: `aouwal-404-to-410`. Version: `0.3.0`.
+- Plugin name: `Aouwal 404 to 410`. WordPress.org slug and text domain: `aouwal-404-to-410`. Version: `0.3.1`.
 - The GitHub repo name is historical: `aouwal-404-to-410-maker`. The live WordPress.org slug is `aouwal-404-to-410`.
 - No build, package manager, test framework, settings screen, database tables, redirects, or logs. Keep it that way.
 - Keep the theme's normal 404 template. Only the HTTP status changes.
@@ -60,10 +60,11 @@
 
 - Already submitted on 2026-12-06 as `aouwal-404-to-410`; status is **Awaiting Review**; automated scan passed. Do not create another submission. Use the existing submission page or review email for updates.
 - `readme.txt` is the WordPress.org source of truth. Keep `Stable tag` equal to the plugin `Version` and keep `Tested up to: 7.1`.
+- Keep the description precise: front-end 404s and missing REST API resources return `410`; unknown REST API routes remain `404`. Do not say “every 404 becomes 410.”
 - Build the submission ZIP with `tar.exe`, not `Compress-Archive` (the latter creates backslash entry names):
 
 ```powershell
-tar.exe -a -c -f 'C:\path\to\aouwal-404-to-410-0.3.0.zip' -C 'C:\path\to\temp' 'aouwal-404-to-410'
+tar.exe -a -c -f 'C:\path\to\aouwal-404-to-410-0.3.1.zip' -C 'C:\path\to\temp' 'aouwal-404-to-410'
 ```
 
 - The ZIP must contain only:
