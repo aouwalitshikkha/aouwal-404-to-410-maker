@@ -10,9 +10,15 @@
 
 ## Branches
 
-- `main` is the development branch: plugin source plus `README.md` and `AGENTS.md`.
-- `trunk` is the WordPress.org SVN branch. It must contain only `aouwal-404-to-410.php` and `readme.txt`.
-- Never add docs, secrets, ZIPs, or test artifacts to `trunk`.
+- `main` is the GitHub development branch. It contains:
+  - `aouwal-404-to-410.php`
+  - `readme.txt`
+  - `README.md`
+  - `AGENTS.md`
+- `trunk` is the WordPress.org SVN branch. It must contain only:
+  - `aouwal-404-to-410.php`
+  - `readme.txt`
+- Never add docs, secrets, ZIPs, test artifacts, or cache files to `trunk`.
 - When plugin files change, update both branches. Commit on `main`, then on `trunk` run `git checkout main -- aouwal-404-to-410.php readme.txt` and commit/push.
 
 ## Secrets

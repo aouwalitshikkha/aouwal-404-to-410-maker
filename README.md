@@ -32,10 +32,16 @@ WordPress plugin that returns HTTP `410 Gone` for front-end WordPress 404 respon
 
 ## Repository branches
 
-- `main` — plugin source plus development documentation (`README.md`, `AGENTS.md`).
-- `trunk` — only the files needed for the WordPress.org SVN repository:
+- `main` — GitHub development branch:
   - `aouwal-404-to-410.php`
   - `readme.txt`
+  - `README.md`
+  - `AGENTS.md`
+- `trunk` — WordPress.org SVN branch. It contains only:
+  - `aouwal-404-to-410.php`
+  - `readme.txt`
+
+The files in `trunk` are the only files that should go into the WordPress.org SVN repository.
 
 ## Development
 
