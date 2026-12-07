@@ -13,6 +13,7 @@
 - `main` is the development branch: plugin source plus `README.md` and `AGENTS.md`.
 - `trunk` is the WordPress.org SVN branch. It must contain only `aouwal-404-to-410.php` and `readme.txt`.
 - Never add docs, secrets, ZIPs, or test artifacts to `trunk`.
+- When plugin files change, update both branches. Commit on `main`, then on `trunk` run `git checkout main -- aouwal-404-to-410.php readme.txt` and commit/push.
 
 ## Secrets
 
@@ -58,9 +59,11 @@
 
 ## WordPress.org
 
-- Already submitted on 2026-12-06 as `aouwal-404-to-410`; status is **Awaiting Review**; automated scan passed. Do not create another submission. Use the existing submission page or review email for updates.
+- Submitted 2026-12-06 as `aouwal-404-to-410`. The first review pended the plugin because the description contradicted the REST behavior. Version `0.3.1` was uploaded 2026-12-07 and the review email was answered. Current status: **Being Reviewed**.
+- Do not create another submission. Use the existing submission page’s “Upload updated” form and reply in the same review email thread.
 - `readme.txt` is the WordPress.org source of truth. Keep `Stable tag` equal to the plugin `Version` and keep `Tested up to: 7.1`.
-- Keep the description precise: front-end 404s and missing REST API resources return `410`; unknown REST API routes remain `404`. Do not say “every 404 becomes 410.”
+- Keep the description precise: front-end 404s and missing REST API resources return `410`; unknown REST API routes remain `404`. Do not say “every 404 becomes 410.” This exact ambiguity caused the first review delay.
+- When uploading an update, add a short note in “Additional Information” and reply briefly in the existing review email thread.
 - Build the submission ZIP with `tar.exe`, not `Compress-Archive` (the latter creates backslash entry names):
 
 ```powershell
