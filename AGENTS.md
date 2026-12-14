@@ -3,7 +3,7 @@
 ## Project
 
 - Single-file WordPress plugin. Only these are publishable plugin files: `aouwal-404-to-410.php` and `readme.txt`.
-- Plugin name: `Aouwal 404 to 410`. WordPress.org slug and text domain: `aouwal-404-to-410`. Version: `0.3.1`.
+- Plugin name: `Aouwal 404 to 410`. WordPress.org slug and text domain: `aouwal-404-to-410`. Version: `0.3.2`.
 - The GitHub repo name is historical: `aouwal-404-to-410-maker`. The live WordPress.org slug is `aouwal-404-to-410`.
 - No build, package manager, test framework, settings screen, database tables, redirects, or logs. Keep it that way.
 - Keep the theme's normal 404 template. Only the HTTP status changes.
@@ -29,7 +29,7 @@
 
 ## Local test site
 
-- WordPress 7.1.5 at `C:\xampp\htdocs\a4t-wp-test`, URL `http://localhost/a4t-wp-test`.
+- WordPress 7.2 at `C:\xampp\htdocs\a4t-wp-test`, URL `http://localhost/a4t-wp-test`.
 - PHP: `C:\xampp\php\php.exe`. WP-CLI: `C:\Users\aouwa\AppData\Local\Temp\opencode\wp-cli.phar`.
 - Plugin is installed and active as `aouwal-404-to-410`; Plugin Check 2.2.0 is active.
 - After changing the plugin, copy or reinstall it on the test site, then run:
@@ -65,15 +65,23 @@
 
 ## WordPress.org
 
-- Submitted 2026-12-06 as `aouwal-404-to-410`. The first review pended the plugin because the description contradicted the REST behavior. Version `0.3.1` was uploaded 2026-12-07 and the review email was answered. Current status: **Being Reviewed**.
-- Do not create another submission. Use the existing submission page’s “Upload updated” form and reply in the same review email thread.
-- `readme.txt` is the WordPress.org source of truth. Keep `Stable tag` equal to the plugin `Version` and keep `Tested up to: 7.1`.
+- Submitted 2026-12-06 as `aouwal-404-to-410`. The first review pended the plugin because the description contradicted the REST behavior. Version `0.3.1` was uploaded 2026-12-07 and the review email was answered.
+- **Approved 2026-12-14** (review ID `APPROVED aouwal-404-to-410/aouwal/7Dec26/T2 14Dec26/4.5A2`). SVN repo: `https://plugins.svn.wordpress.org/aouwal-404-to-410`. Version `0.3.2` was committed to `trunk` (r3867594) and tagged as `tags/0.3.2` (r3867595) the same day, with `Tested up to: 7.2` after verifying the plugin on WordPress 7.2.
+- The plugin is now released through SVN, not the review email thread. Do not create another submission.
+
+## SVN releases
+
+- Working copy used locally: `C:\Users\aouwa\AppData\Local\Temp\opencode\svn-a4t`. SVN username: `aouwal`. Cached credentials already work with `--non-interactive`; never store the password in the repo.
+- To ship a new version: copy `aouwal-404-to-410.php` and `readme.txt` into `trunk`, `svn add`/`svn commit`, then `svn copy trunk tags/<version>` and commit the tag. Bump `Version`, `Stable tag`, and add a changelog entry first.
+- `trunk` and `tags/*` may contain only `aouwal-404-to-410.php` and `readme.txt`. Never put `assets` files there; banners, icons, and screenshots go in the separate `assets/` directory.
+- After committing, verify `https://downloads.wordpress.org/plugin/aouwal-404-to-410.<version>.zip` builds and contains only the two files. The public page can take several minutes to appear.
+- `readme.txt` is the WordPress.org source of truth. Keep `Stable tag` equal to the plugin `Version` and keep `Tested up to: 7.2`.
 - Keep the description precise: front-end 404s and missing REST API resources return `410`; unknown REST API routes remain `404`. Do not say “every 404 becomes 410.” This exact ambiguity caused the first review delay.
 - When uploading an update, add a short note in “Additional Information” and reply briefly in the existing review email thread.
 - Build the submission ZIP with `tar.exe`, not `Compress-Archive` (the latter creates backslash entry names):
 
 ```powershell
-tar.exe -a -c -f 'C:\path\to\aouwal-404-to-410-0.3.1.zip' -C 'C:\path\to\temp' 'aouwal-404-to-410'
+tar.exe -a -c -f 'C:\path\to\aouwal-404-to-410-0.3.2.zip' -C 'C:\path\to\temp' 'aouwal-404-to-410'
 ```
 
 - The ZIP must contain only:

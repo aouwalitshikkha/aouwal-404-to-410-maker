@@ -2,9 +2,9 @@
 
 WordPress plugin that returns HTTP `410 Gone` for front-end WordPress 404 responses and missing REST API resources, while preserving the theme's normal 404 page.
 
-**WordPress.org status:** submitted as `aouwal-404-to-410` — under review.
+**WordPress.org status:** approved 2026-12-14 and published to the plugin directory as `aouwal-404-to-410`.
 
-**Version:** `0.3.1`
+**Version:** `0.3.2`
 
 ## Features
 
