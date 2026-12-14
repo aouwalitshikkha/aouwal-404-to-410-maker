@@ -2,8 +2,8 @@
 Contributors: aouwal
 Tags: 404, 410, gone, seo, rest api
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 0.3.1
+Tested up to: 7.2
+Stable tag: 0.3.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -81,15 +81,19 @@ No. The change only runs for front-end requests that WordPress identifies as a 4
 
 `410 Gone` means the URL is permanently gone. Use it when missing URLs are intentionally removed. If a URL may return later, a normal `404` or a redirect may be more appropriate.
 
-= Does it work on WordPress 7.1? =
+= Does it work on WordPress 7.2? =
 
-Yes. The plugin has been tested on WordPress 7.1 with PHP 7.4 and newer.
+Yes. The plugin has been tested on WordPress 7.2 with PHP 7.4 and newer.
 
 = How is this different from plugins that log deleted URLs? =
 
 Plugins that log deleted URLs require you to maintain a list of obsolete URLs. This plugin is automatic: front-end WordPress 404s become `410`, and missing REST API resources also become `410`. Unknown REST API routes remain `404`. It adds no database tables or admin screens.
 
 == Changelog ==
+
+= 0.3.2 =
+* Tested up to WordPress 7.2.
+* First release in the WordPress.org plugin directory.
 
 = 0.3.1 =
 * Clarified the description: front-end 404 responses and missing REST API resources return `410`, while unknown REST API routes remain `404`.
@@ -108,6 +112,9 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.3.2 =
+First release in the WordPress.org plugin directory. Tested up to WordPress 7.2.
 
 = 0.3.1 =
 Clarifies the plugin description and REST API behavior.
