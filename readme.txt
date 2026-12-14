@@ -3,16 +3,16 @@ Contributors: aouwal
 Tags: 404, 410, gone, seo, rest api
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Returns HTTP 410 Gone for front-end WordPress 404 responses and missing REST API resources, while preserving the normal 404 page.
+Looking for a WordPress 404 to 410 plugin? It returns 410 Gone for front-end 404s and missing REST API resources, and keeps the normal 404 page.
 
 == Description ==
 
-Aouwal 404 to 410 changes the HTTP status code of front-end WordPress 404 responses from `404 Not Found` to `410 Gone`.
+Looking for a WordPress 404 to 410 plugin that turns missing pages into `410 Gone` without any setup? Aouwal 404 to 410 changes the HTTP status code of front-end WordPress 404 responses from `404 Not Found` to `410 Gone`.
 
 The [HTTP specification](https://www.rfc-editor.org/rfc/rfc9110.html#name-410-gone) defines `410 Gone` for resources that have been permanently removed. Returning `410` instead of `404` can help search engines and crawlers understand that a URL is intentionally gone, which can improve crawl efficiency and SEO clarity.
 
@@ -91,6 +91,10 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 
 == Changelog ==
 
+= 0.3.3 =
+* Clarified the description for people looking for a WordPress 404 to 410 plugin.
+* Added the plugin directory icon and banner.
+
 = 0.3.2 =
 * Tested up to WordPress 7.2.
 * First release in the WordPress.org plugin directory.
@@ -112,6 +116,9 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.3.3 =
+Clarifies the description for people looking for a WordPress 404 to 410 plugin.
 
 = 0.3.2 =
 First release in the WordPress.org plugin directory. Tested up to WordPress 7.2.
