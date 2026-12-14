@@ -74,7 +74,7 @@
 - Working copy used locally: `C:\Users\aouwa\AppData\Local\Temp\opencode\svn-a4t`. SVN username: `aouwal`. Cached credentials already work with `--non-interactive`; never store the password in the repo.
 - To ship a new version: copy `aouwal-404-to-410.php` and `readme.txt` into `trunk`, `svn add`/`svn commit`, then `svn copy trunk tags/<version>` and commit the tag. Bump `Version`, `Stable tag`, and add a changelog entry first.
 - `trunk` and `tags/*` may contain only `aouwal-404-to-410.php` and `readme.txt`. Never put `assets` files there; banners, icons, and screenshots go in the separate `assets/` directory.
-- Directory assets committed in r3867633: `icon-128x128.png`, `icon-256x256.png`, `icon-512x512.png`, `banner-772x250.png`, `banner-1544x500.png`. They were resized from the source images `404-icon.png` and `banner.png` on the Windows Desktop.
+- Directory assets committed in r3867633: `icon-128x128.png`, `icon-256x256.png`, `icon-512x512.png`, `banner-772x250.png`, `banner-1544x500.png`. They were resized from the source images `404-icon.png` and `banner-new.png` on the Windows Desktop (banner replaced in r3867644).
 - After committing, verify `https://downloads.wordpress.org/plugin/aouwal-404-to-410.<version>.zip` builds and contains only the two files. The public page can take several minutes to appear.
 - `readme.txt` is the WordPress.org source of truth. Keep `Stable tag` equal to the plugin `Version` and keep `Tested up to: 7.2`.
 - Keep the description precise: front-end 404s and missing REST API resources return `410`; unknown REST API routes remain `404`. Do not say “every 404 becomes 410.” This exact ambiguity caused the first review delay.
