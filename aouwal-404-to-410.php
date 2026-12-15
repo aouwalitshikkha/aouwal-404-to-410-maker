@@ -3,7 +3,7 @@
  * Plugin Name:       Aouwal 404 to 410
  * Plugin URI:        https://github.com/aouwalitshikkha/aouwal-404-to-410-maker
  * Description:       Returns HTTP 410 Gone for front-end WordPress 404 responses and missing REST API resources.
- * Version:           0.3.3
+ * Version:           0.3.4
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Abdul Aouwal

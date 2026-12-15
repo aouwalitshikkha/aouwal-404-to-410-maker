@@ -3,7 +3,7 @@ Contributors: aouwal
 Tags: 404, 410, gone, seo, rest api
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.3.3
+Stable tag: 0.3.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -31,7 +31,12 @@ Aouwal 404 to 410 is maintained by Abdul Aouwal - top SEO consultant, and is bui
 * Leaves all other pages and status codes unchanged.
 * Sets the `410` status early so page-cache plugins cannot replace it with a cached 404 response.
 * Defines `DONOTCACHEPAGE` for 404 requests.
+* Works with the Redirection plugin: its redirects run first, and URLs it does not redirect still return `410`.
 * No settings, redirects, logs, or database tables.
+
+**Redirection plugin compatibility**
+
+The plugin has been tested with the [Redirection plugin](https://wordpress.org/plugins/redirection/) (version 5.10.1) on WordPress 7.2. Redirection handles its redirect rules first: if a URL matches a Redirection rule, the request returns that redirect (for example `301 Moved Permanently`). URLs that Redirection does not redirect return `410` as usual. Missing REST API resources still return `410`, and unknown REST API routes remain `404`.
 
 **Caching compatibility**
 
@@ -65,6 +70,44 @@ Yes. WordPress still uses the theme's normal 404 template. Visitors see the same
 
 Yes. Missing REST API resources return `410` instead of `404`, and the REST response body reports `410` as well. Unknown REST API routes remain `404`, because those are routing errors rather than permanently removed resources.
 
+= Does it work with the Redirection plugin? =
+
+Yes. Redirection runs first. If a URL matches a rule in the Redirection plugin, Redirection handles the request and its redirect status is kept (for example `301 Moved Permanently`). URLs that Redirection does not redirect still return `410 Gone`. Tested with Redirection 5.10.1 on WordPress 7.2.
+
+= How can I check the 410 status with curl? =
+
+Run `curl` with the `-I` flag against a URL that does not exist on your site. Replace `https://example.com` with your own site URL:
+
+```
+curl -I https://example.com/this-page-does-not-exist/
+```
+
+A missing front-end URL returns `410`:
+
+```
+HTTP/1.1 410 Gone
+```
+
+Check a missing REST API resource, which also returns `410`:
+
+```
+curl -I https://example.com/wp-json/wp/v2/posts/999999
+```
+
+Check an unknown REST API route, which stays `404`:
+
+```
+curl -I https://example.com/wp-json/does-not-exist
+```
+
+Check a URL that is redirected by the Redirection plugin. It returns the redirect status (for example `301`), not `410`:
+
+```
+curl -I https://example.com/old-page/
+```
+
+On Windows Command Prompt use `curl.exe` if `curl` is not recognized. In Windows PowerShell, `curl` is an alias for `Invoke-WebRequest`, so use `curl.exe` there as well. On macOS, Linux, and Git Bash, use `curl`.
+
 = Does it work with caching plugins? =
 
 Yes. The plugin has been tested with WP Super Cache, WP Fastest Cache, Cache Enabler, Comet Cache, and Hyper Cache. It sets the `410` status early so cache plugins cannot replace it with a cached 404 response. It also defines `DONOTCACHEPAGE` for 404 requests.
@@ -89,7 +132,16 @@ Yes. The plugin has been tested on WordPress 7.2 with PHP 7.4 and newer.
 
 Plugins that log deleted URLs require you to maintain a list of obsolete URLs. This plugin is automatic: front-end WordPress 404s become `410`, and missing REST API resources also become `410`. Unknown REST API routes remain `404`. It adds no database tables or admin screens.
 
+== Screenshots ==
+
+1. Checking the `410 Gone` response with `curl -I`. A URL matched by a `301` rule in the Redirection plugin keeps its redirect status instead of returning `410`.
+
 == Changelog ==
+
+= 0.3.4 =
+* Added Redirection plugin compatibility details.
+* Added `curl -I` commands for checking `410` responses.
+* Added a screenshot of the `410 Gone` response headers.
 
 = 0.3.3 =
 * Clarified the description for people looking for a WordPress 404 to 410 plugin.
@@ -116,6 +168,9 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.3.4 =
+Adds Redirection plugin compatibility details and `curl -I` commands for checking `410` responses.
 
 = 0.3.3 =
 Clarifies the description for people looking for a WordPress 404 to 410 plugin.
