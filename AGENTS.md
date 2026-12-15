@@ -54,6 +54,7 @@
 - Cache compatibility was verified with WP Super Cache, WP Fastest Cache, Cache Enabler, Comet Cache, and Hyper Cache.
 - Hyper Cache caches the 404 template and serves it on the `wp` action. Keep the `wp` priority `1` hook; `template_redirect` priority `20` alone is not enough.
 - When switching cache plugins, clear `wp-content/cache` and `wp-content/advanced-cache.php`, and activate one cache plugin at a time.
+- Redirection plugin (5.10.1) compatibility was verified on the WordPress 7.2 test site. Redirection matches URL rules on `init` (before the `wp` hook) and exits with `wp_redirect()`, so its redirects run first; "URL and WordPress page type" rules run on `template_redirect` priority 10 (before this plugin's priority 20) and `wp_redirect()` overrides the status. Result: redirected URLs return `301`, all other missing URLs still return `410`. No plugin code change is needed. In the subdirectory test site, Redirection sources must include the `/a4t-wp-test/` prefix to match, because it matches against the raw request URI. Test redirects left in the test site: `/hello-world/` and `/old-gone-post/` (URL rules) and `/page-type-test/` (404 page-type rule), all 301 to `/sample-page/`.
 
 ## Code constraints
 
