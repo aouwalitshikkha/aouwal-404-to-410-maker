@@ -3,7 +3,7 @@ Contributors: aouwal
 Tags: 404, 410, gone, seo, rest api
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.3.4
+Stable tag: 0.3.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -78,33 +78,23 @@ Yes. Redirection runs first. If a URL matches a rule in the Redirection plugin, 
 
 Run `curl` with the `-I` flag against a URL that does not exist on your site. Replace `https://example.com` with your own site URL:
 
-```
-curl -I https://example.com/this-page-does-not-exist/
-```
+    curl -I https://example.com/this-page-does-not-exist/
 
 A missing front-end URL returns `410`:
 
-```
-HTTP/1.1 410 Gone
-```
+    HTTP/1.1 410 Gone
 
 Check a missing REST API resource, which also returns `410`:
 
-```
-curl -I https://example.com/wp-json/wp/v2/posts/999999
-```
+    curl -I https://example.com/wp-json/wp/v2/posts/999999
 
 Check an unknown REST API route, which stays `404`:
 
-```
-curl -I https://example.com/wp-json/does-not-exist
-```
+    curl -I https://example.com/wp-json/does-not-exist
 
 Check a URL that is redirected by the Redirection plugin. It returns the redirect status (for example `301`), not `410`:
 
-```
-curl -I https://example.com/old-page/
-```
+    curl -I https://example.com/old-page/
 
 On Windows Command Prompt use `curl.exe` if `curl` is not recognized. In Windows PowerShell, `curl` is an alias for `Invoke-WebRequest`, so use `curl.exe` there as well. On macOS, Linux, and Git Bash, use `curl`.
 
@@ -138,6 +128,9 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 
 == Changelog ==
 
+= 0.3.5 =
+* Fixed the curl FAQ formatting so commands and responses display as code blocks in the WordPress.org directory.
+
 = 0.3.4 =
 * Added Redirection plugin compatibility details.
 * Added `curl -I` commands for checking `410` responses.
@@ -168,6 +161,9 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.3.5 =
+Fixes the curl FAQ code block formatting in the plugin readme.
 
 = 0.3.4 =
 Adds Redirection plugin compatibility details and `curl -I` commands for checking `410` responses.
