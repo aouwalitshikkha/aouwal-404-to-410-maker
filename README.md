@@ -8,12 +8,12 @@ WordPress plugin that returns HTTP `410 Gone` for front-end WordPress 404 respon
 
 **WordPress.org status:** approved 2026-12-14 and published to the plugin directory as `aouwal-404-to-410`.
 
-**Version:** `0.3.4` · **Tested up to:** WordPress `7.2` · **Requires PHP:** `7.4`
+**Version:** `0.3.5` · **Tested up to:** WordPress `7.2` · **Requires PHP:** `7.4`
 
 ## Links
 
 - **WordPress.org plugin page:** https://wordpress.org/plugins/aouwal-404-to-410/
-- **Download ZIP:** https://downloads.wordpress.org/plugin/aouwal-404-to-410.0.3.4.zip
+- **Download ZIP:** https://downloads.wordpress.org/plugin/aouwal-404-to-410.0.3.5.zip
 - **Support forum:** https://wordpress.org/support/plugin/aouwal-404-to-410/
 - **Reviews:** https://wordpress.org/support/plugin/aouwal-404-to-410/reviews/
 - **SVN repository:** https://plugins.svn.wordpress.org/aouwal-404-to-410/
