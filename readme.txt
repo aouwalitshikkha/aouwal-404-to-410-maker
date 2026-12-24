@@ -3,7 +3,7 @@ Contributors: aouwal
 Tags: 404, 410, gone, seo, rest api
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 0.3.5
+Stable tag: 0.3.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -21,6 +21,11 @@ Unlike plugins that require you to maintain a list of deleted URLs, this plugin 
 The theme's normal 404 template is still used, so visitors see the same "page not found" page. Only the HTTP status code changes. Other pages, posts, archives, and status codes are left untouched.
 
 Aouwal 404 to 410 is maintained by Abdul Aouwal - top SEO consultant, and is built to make permanent removals clearer for search engines and site owners.
+
+**Project links**
+
+* [Project page](https://abdulaouwal.com/project/aouwal-404-to-410/)
+* [Source code on GitHub](https://github.com/aouwalitshikkha/aouwal-404-to-410-maker)
 
 **Features**
 
@@ -128,6 +133,10 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 
 == Changelog ==
 
+= 0.3.6 =
+* Set the plugin homepage to the project page.
+* Added project page and GitHub repository links to the readme.
+
 = 0.3.5 =
 * Fixed the curl FAQ formatting so commands and responses display as code blocks in the WordPress.org directory.
 
@@ -161,6 +170,9 @@ Plugins that log deleted URLs require you to maintain a list of obsolete URLs. T
 * Initial release.
 
 == Upgrade Notice ==
+
+= 0.3.6 =
+Updates the plugin homepage and adds project and GitHub links.
 
 = 0.3.5 =
 Fixes the curl FAQ code block formatting in the plugin readme.

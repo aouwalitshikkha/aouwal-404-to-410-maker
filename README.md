@@ -8,12 +8,13 @@ WordPress plugin that returns HTTP `410 Gone` for front-end WordPress 404 respon
 
 **WordPress.org status:** approved 2026-12-14 and published to the plugin directory as `aouwal-404-to-410`.
 
-**Version:** `0.3.5` · **Tested up to:** WordPress `7.2` · **Requires PHP:** `7.4`
+**Version:** `0.3.6` · **Tested up to:** WordPress `7.2` · **Requires PHP:** `7.4`
 
 ## Links
 
+- **Project page:** https://abdulaouwal.com/project/aouwal-404-to-410/
 - **WordPress.org plugin page:** https://wordpress.org/plugins/aouwal-404-to-410/
-- **Download ZIP:** https://downloads.wordpress.org/plugin/aouwal-404-to-410.0.3.5.zip
+- **Download ZIP:** https://downloads.wordpress.org/plugin/aouwal-404-to-410.0.3.6.zip
 - **Support forum:** https://wordpress.org/support/plugin/aouwal-404-to-410/
 - **Reviews:** https://wordpress.org/support/plugin/aouwal-404-to-410/reviews/
 - **SVN repository:** https://plugins.svn.wordpress.org/aouwal-404-to-410/
@@ -89,6 +90,7 @@ On Windows Command Prompt use `curl.exe` if `curl` is not recognized. In Windows
   - `readme.txt`
   - `README.md`
   - `AGENTS.md`
+  - `assets/blueprints/blueprint.json`
 - `trunk` — WordPress.org SVN branch. It contains only:
   - `aouwal-404-to-410.php`
   - `readme.txt`

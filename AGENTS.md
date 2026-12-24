@@ -3,7 +3,7 @@
 ## Project
 
 - Single-file WordPress plugin. Only these are publishable plugin files: `aouwal-404-to-410.php` and `readme.txt`.
-- Plugin name: `Aouwal 404 to 410`. WordPress.org slug and text domain: `aouwal-404-to-410`. Version: `0.3.5`.
+- Plugin name: `Aouwal 404 to 410`. WordPress.org slug and text domain: `aouwal-404-to-410`. Version: `0.3.6`.
 - The GitHub repo name is historical: `aouwal-404-to-410-maker`. The live WordPress.org slug is `aouwal-404-to-410`.
 - No build, package manager, test framework, settings screen, database tables, redirects, or logs. Keep it that way.
 - Keep the theme's normal 404 template. Only the HTTP status changes.
@@ -15,6 +15,7 @@
   - `readme.txt`
   - `README.md`
   - `AGENTS.md`
+  - `assets/blueprints/blueprint.json`
 - `trunk` is the WordPress.org SVN branch. It must contain only:
   - `aouwal-404-to-410.php`
   - `readme.txt`
@@ -72,12 +73,12 @@
 
 ## SVN releases
 
-- Working copy used locally: `C:\Users\aouwa\AppData\Local\Temp\opencode\svn-a4t`. SVN username: `aouwal`. Cached credentials already work with `--non-interactive`; never store the password in the repo.
+- Trunk working copy: `C:\Users\aouwa\AppData\Local\Temp\opencode\svn-a4t-035`. Assets working copy: `C:\Users\aouwa\AppData\Local\Temp\opencode\svn-a4t-assets`. SVN username: `aouwal`. Cached credentials already work with `--non-interactive`; never store the password in the repo.
 - To ship a new version: copy `aouwal-404-to-410.php` and `readme.txt` into `trunk`, `svn add`/`svn commit`, then `svn copy trunk tags/<version>` and commit the tag. Bump `Version`, `Stable tag`, and add a changelog entry first.
 - `trunk` and `tags/*` may contain only `aouwal-404-to-410.php` and `readme.txt`. Never put `assets` files there; banners, icons, and screenshots go in the separate `assets/` directory.
 - Directory assets committed in r3867633: `icon-128x128.png`, `icon-256x256.png`, `icon-512x512.png`, `banner-772x250.png`, `banner-1544x500.png`. They were resized from the source images `404-icon.png` and `banner-new.png` on the Windows Desktop (banner replaced in r3867644).
 - `assets/screenshot-1.png` (1200x746, r3870313) shows a Carbon image of `curl -I` output: a missing URL returning `HTTP/1.1 410 Gone` and a Redirection-handled URL returning `HTTP/1.1 301 Moved Permanently`. It is referenced by the `== Screenshots ==` section in `readme.txt`.
-- If `svn commit` fails with `E720003 Unable to create pristine install stream`, recreate the missing `svn-a4t\.svn\tmp` directory and retry. Tagging with a remote `svn copy https://plugins.svn.wordpress.org/aouwal-404-to-410/trunk .../tags/<version> -m "Tag version <version>"` avoids the working copy temp issue.
+- If `svn commit` fails with `E720003 Unable to create pristine install stream`, recreate the missing `svn-a4t-035\.svn\tmp` directory and retry. Tagging with a remote `svn copy https://plugins.svn.wordpress.org/aouwal-404-to-410/trunk .../tags/<version> -m "Tag version <version>"` avoids the working copy temp issue.
 - After committing, verify `https://downloads.wordpress.org/plugin/aouwal-404-to-410.<version>.zip` builds and contains only the two files. The public page can take several minutes to appear.
 - `readme.txt` is the WordPress.org source of truth. Keep `Stable tag` equal to the plugin `Version` and keep `Tested up to: 7.2`.
 - Keep the description precise: front-end 404s and missing REST API resources return `410`; unknown REST API routes remain `404`. Do not say “every 404 becomes 410.” This exact ambiguity caused the first review delay.
@@ -85,7 +86,7 @@
 - Build the submission ZIP with `tar.exe`, not `Compress-Archive` (the latter creates backslash entry names):
 
 ```powershell
-tar.exe -a -c -f 'C:\path\to\aouwal-404-to-410-0.3.5.zip' -C 'C:\path\to\temp' 'aouwal-404-to-410'
+tar.exe -a -c -f 'C:\path\to\aouwal-404-to-410-0.3.6.zip' -C 'C:\path\to\temp' 'aouwal-404-to-410'
 ```
 
 - The ZIP must contain only:
@@ -96,3 +97,11 @@ aouwal-404-to-410/readme.txt
 ```
 
 - Do not put `AGENTS.md`, `secret/`, `dist/`, test artifacts, or cache files in the plugin ZIP.
+
+## Live Preview
+
+- WordPress.org Live Preview requires `assets/blueprints/blueprint.json` in SVN assets and **Toggle Live Preview** set to public on the plugin Advanced page.
+- Blueprint source is mirrored on GitHub `main` at `assets/blueprints/blueprint.json`; the SVN assets copy was committed in r3890100.
+- The blueprint installs `aouwal-404-to-410`, logs in, and creates `/a4t-410-demo/` with links and expected statuses (410/410/404/200).
+- The Advanced page validates the imported `assets_blueprints` post meta, not the raw SVN file. After an assets commit it can show “Missing or invalid blueprint.json file” until the WordPress.org SVN importer runs and the `ps.w.org` cache updates.
+- Playground serves the site under a scoped path; build demo links with `home_url()`/`admin_url()`. Do not use root-relative links or client-side `fetch()` to test site URLs in the preview.
